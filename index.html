@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>VEGETA — Prince of All Saiyans</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Antique+Soft&family=Rajdhani:wght@300;400;500;600;700&family=Bebas+Neue&family=Orbitron:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --red:#e81c1c; --red2:#ff4444; --red3:#ff0000;
+  --blue:#1488ff; --blue2:#4ab8ff;
+  --gold:#f5c300; --gold2:#ffdd44;
+  --dark:#000; --white:#f0f0ff; --gray:#556;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:#000;color:var(--white);font-family:'Rajdhani',sans-serif;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:#000;}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px;}
+img{max-width:100%;display:block;}
+
+/* ===================== TOP NAV ===================== */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:9999;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:58px;
+  background:rgba(0,0,0,0.92);
+  border-bottom:1px solid rgba(232,28,28,0.35);
+  backdrop-filter:blur(16px);
+}
+.nav-logo-wrap{display:flex;align-items:center;gap:10px;}
+.nav-logo-wrap img.logo-round{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(232,28,28,0.5);}
+.nav-logo-wrap img.logo-dbs{height:28px;width:auto;object-fit:contain;border-radius:3px;}
+.nav-links{display:flex;gap:5px;}
+.nl{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 12px;border:1px solid rgba(232,28,28,0.4);
+  border-radius:5px;background:rgba(232,28,28,0.07);
+  color:#fff;text-decoration:none;
+  font-family:'Orbitron',monospace;font-size:9px;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;transition:all 0.22s;
+}
+.nl:hover{background:rgba(232,28,28,0.25);border-color:var(--red);box-shadow:0 0 14px rgba(232,28,28,0.35);transform:translateY(-2px);}
+.nl svg{width:12px;height:12px;fill:var(--red);flex-shrink:0;}
+.nl span{display:inline;}
+@media(max-width:480px){.nl span{display:none;} .nl{padding:6px 9px;}}
+
+/* ===================== HERO — DBL STYLE ===================== */
+#hero{
+  position:relative;width:100%;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;padding-top:58px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:url('assets/images/dbl_hero.jpg');
+  background-size:cover;background-position:center top;
+  animation:hzoom 16s ease-in-out infinite alternate;
+  filter:brightness(0.55) saturate(1.1);
+}
+@keyframes hzoom{from{transform:scale(1.02);}to{transform:scale(1.08);}}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,0.15) 0%,rgba(0,0,0,0.0) 35%,rgba(0,0,0,0.75) 80%,rgba(0,0,0,0.97) 100%);
+}
+/* diagonal brush strokes like DBL */
+.hero-brush{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.hero-brush::before{
+  content:'';position:absolute;top:5%;left:-20%;
+  width:70%;height:40%;
+  background:rgba(232,28,28,0.08);
+  transform:rotate(-8deg) skewX(-10deg);
+}
+.hero-brush::after{
+  content:'';position:absolute;top:20%;right:-20%;
+  width:60%;height:35%;
+  background:rgba(20,136,255,0.07);
+  transform:rotate(-8deg) skewX(-10deg);
+}
+/* scan lines */
+.hero-scan{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.hero-scan::before{content:'';position:absolute;top:-100%;left:25%;width:1px;height:200%;background:linear-gradient(to bottom,transparent,rgba(232,28,28,0.2),transparent);animation:scan 5s linear infinite;}
+.hero-scan::after{content:'';position:absolute;top:-100%;left:75%;width:1px;height:200%;background:linear-gradient(to bottom,transparent,rgba(20,136,255,0.18),transparent);animation:scan 5s 2.5s linear infinite;}
+@keyframes scan{0%{top:-100%}100%{top:100%}}
+
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 16px;width:100%;}
+.hero-eyebrow{
+  font-family:'Orbitron',monospace;font-size:10px;letter-spacing:0.5em;
+  color:var(--red);text-transform:uppercase;margin-bottom:12px;
+  opacity:0;animation:fu 0.8s 0.3s forwards;
+}
+
+/* DBL-STYLE TITLE — Japanese brush font */
+.hero-title{
+  font-family:'Zen Antique Soft',serif;
+  font-size:clamp(64px,18vw,160px);
+  line-height:0.9;letter-spacing:0.02em;
+  opacity:0;animation:fu 0.9s 0.55s forwards;
+  text-shadow:4px 4px 0 #000, 6px 6px 0 rgba(0,0,0,0.5);
+  position:relative;
+}
+.hero-title .t-r{color:var(--red);text-shadow:0 0 40px rgba(232,28,28,0.9),4px 4px 0 #000,0 0 80px rgba(232,28,28,0.4);}
+.hero-title .t-b{color:var(--blue);text-shadow:0 0 40px rgba(20,136,255,0.9),4px 4px 0 #000,0 0 80px rgba(20,136,255,0.4);}
+.hero-title .t-w{color:#fff;text-shadow:4px 4px 0 #000;}
+.hero-title .t-g{color:var(--gold);text-shadow:0 0 30px rgba(245,195,0,0.8),4px 4px 0 #000;}
+
+/* SUBTITLE in brush style */
+.hero-sub-title{
+  font-family:'Zen Antique Soft',serif;
+  font-size:clamp(18px,5vw,40px);
+  letter-spacing:0.25em;
+  color:rgba(255,255,255,0.85);
+  text-shadow:2px 2px 0 #000;
+  margin-top:8px;
+  opacity:0;animation:fu 0.9s 0.75s forwards;
+}
+.hero-sub-title .t-r{color:var(--red);}
+.hero-sub-title .t-b{color:var(--blue);}
+
+.hero-sub{
+  font-size:clamp(11px,2.5vw,16px);font-weight:300;
+  letter-spacing:0.45em;color:rgba(255,255,255,0.45);
+  text-transform:uppercase;margin-top:12px;
+  opacity:0;animation:fu 0.9s 0.9s forwards;
+}
+.hero-badges{
+  display:flex;gap:10px;justify-content:center;
+  flex-wrap:wrap;margin-top:22px;
+  opacity:0;animation:fu 0.9s 1.05s forwards;
+}
+.hbadge{
+  padding:6px 16px;border-radius:3px;
+  font-family:'Orbitron';font-size:9px;font-weight:700;
+  letter-spacing:0.18em;text-transform:uppercase;
+}
+.hbadge.r{border:1px solid var(--red);color:var(--red);background:rgba(232,28,28,0.1);}
+.hbadge.b{border:1px solid var(--blue);color:var(--blue);background:rgba(20,136,255,0.1);}
+
+/* DBL-style bottom options */
+.hero-options{
+  position:relative;z-index:2;
+  display:flex;gap:12px;justify-content:center;
+  flex-wrap:wrap;padding:28px 16px 40px;width:100%;
+}
+.hero-opt{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  width:calc(25% - 12px);min-width:72px;max-width:100px;
+  padding:14px 8px;
+  background:rgba(0,0,0,0.7);
+  border:1px solid rgba(232,28,28,0.3);
+  border-radius:8px;cursor:pointer;text-decoration:none;
+  transition:all 0.25s;backdrop-filter:blur(8px);
+}
+.hero-opt:hover{border-color:var(--red);background:rgba(232,28,28,0.15);transform:translateY(-4px);box-shadow:0 8px 24px rgba(232,28,28,0.25);}
+.hero-opt-icon{font-size:24px;line-height:1;}
+.hero-opt-label{
+  font-family:'Zen Antique Soft',serif;
+  font-size:12px;color:#fff;text-align:center;line-height:1.2;
+  text-shadow:1px 1px 0 #000;
+}
+.hero-opt-sub{font-size:9px;letter-spacing:0.2em;color:var(--red);text-transform:uppercase;font-family:'Orbitron';font-weight:700;}
+
+.scroll-cue{
+  position:absolute;bottom:160px;left:50%;transform:translateX(-50%);
+  z-index:2;display:flex;flex-direction:column;align-items:center;gap:5px;
+  opacity:0;animation:fu 1s 1.5s forwards;
+}
+.scroll-cue span{font-size:8px;letter-spacing:0.5em;color:rgba(232,28,28,0.6);text-transform:uppercase;}
+.sarr{width:18px;height:18px;border-right:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(45deg);animation:bounce 1.4s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(6px)}}
+
+/* ===================== SECTIONS ===================== */
+.sec{position:relative;padding:80px 0;}
+.s0{background:#000;}
+.s1{background:#070707;}
+.s2{background:#0c0c0c;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px;}
+.stag{
+  font-family:'Orbitron';font-size:9px;font-weight:700;
+  letter-spacing:0.5em;text-transform:uppercase;
+  display:flex;align-items:center;gap:12px;margin-bottom:10px;
+}
+.stag.r{color:var(--red);}
+.stag.b{color:var(--blue);}
+.stag::after{content:'';flex:1;height:1px;background:linear-gradient(to right,currentColor,transparent);opacity:0.3;}
+
+/* Brush-style section headings */
+.stitle{
+  font-family:'Zen Antique Soft',serif;
+  font-size:clamp(42px,8vw,88px);
+  line-height:0.9;letter-spacing:0.02em;
+  text-shadow:3px 3px 0 rgba(0,0,0,0.8);
+}
+.t-r{color:var(--red);text-shadow:0 0 30px rgba(232,28,28,0.45),3px 3px 0 #000;}
+.t-b{color:var(--blue);text-shadow:0 0 30px rgba(20,136,255,0.45),3px 3px 0 #000;}
+.t-w{color:#fff;text-shadow:2px 2px 0 #000;}
+.t-g{color:var(--gold);text-shadow:0 0 20px rgba(245,195,0,0.5),2px 2px 0 #000;}
+.sbody{font-size:15px;font-weight:400;line-height:1.8;color:rgba(240,240,255,0.62);max-width:660px;}
+.divider{width:100%;height:1px;background:linear-gradient(to right,transparent,rgba(232,28,28,0.3),transparent);}
+
+/* INTRO GRID */
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:48px;}
+@media(max-width:700px){.igrid{grid-template-columns:1fr;gap:32px;}}
+.iimg{position:relative;border-radius:4px;overflow:hidden;border:1px solid rgba(232,28,28,0.2);box-shadow:0 0 50px rgba(232,28,28,0.08);}
+.iimg img{width:100%;height:480px;object-fit:cover;filter:saturate(0.85);transition:transform 0.6s,filter 0.4s;}
+@media(max-width:700px){.iimg img{height:320px;}}
+.iimg:hover img{transform:scale(1.04);filter:saturate(1.1);}
+.itag{position:absolute;bottom:16px;left:16px;background:rgba(0,0,0,0.9);border:1px solid rgba(232,28,28,0.4);border-radius:5px;padding:8px 14px;backdrop-filter:blur(8px);}
+.itag-l{font-size:9px;letter-spacing:0.35em;color:var(--red);text-transform:uppercase;}
+.itag-v{font-family:'Zen Antique Soft',serif;font-size:22px;color:#fff;line-height:1.1;}
+.srow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px;}
+.sbox{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.06);border-radius:7px;padding:14px 10px;text-align:center;transition:all 0.3s;}
+.sbox:hover{border-color:rgba(232,28,28,0.38);background:rgba(232,28,28,0.05);}
+.sbox .sv{font-family:'Zen Antique Soft',serif;font-size:28px;color:var(--red);line-height:1;}
+.sbox .sl{font-size:9px;letter-spacing:0.28em;color:var(--gray);text-transform:uppercase;margin-top:3px;}
+
+/* VIDEO */
+.vwrap{margin-top:40px;border-radius:8px;overflow:hidden;border:1px solid rgba(232,28,28,0.2);box-shadow:0 0 60px rgba(232,28,28,0.07),0 24px 60px rgba(0,0,0,0.7);position:relative;background:#000;}
+.vwrap video{width:100%;display:block;max-height:560px;background:#000;}
+.vlabel{position:absolute;bottom:0;left:0;right:0;padding:26px 22px 18px;background:linear-gradient(to top,rgba(0,0,0,0.92),transparent);pointer-events:none;}
+.vlabel-t{font-family:'Zen Antique Soft',serif;font-size:18px;letter-spacing:0.05em;color:var(--red);}
+.vlabel-s{font-size:10px;letter-spacing:0.2em;color:rgba(255,255,255,0.38);margin-top:2px;}
+/* fallback msg */
+.vwrap video::after{content:'Video not supported';}
+
+/* CARDS */
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;}
+@media(max-width:700px){.cgrid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:450px){.cgrid{grid-template-columns:1fr;}}
+.ccard{background:rgba(255,255,255,0.022);border:1px solid rgba(255,255,255,0.055);border-radius:10px;padding:22px 18px;transition:all 0.32s;position:relative;overflow:hidden;}
+.ccard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--red),var(--blue));transform:scaleX(0);transform-origin:left;transition:transform 0.4s;}
+.ccard:hover::before{transform:scaleX(1);}
+.ccard:hover{border-color:rgba(232,28,28,0.22);background:rgba(232,28,28,0.04);transform:translateY(-3px);}
+.ci{font-size:22px;margin-bottom:9px;}
+.ct{font-family:'Zen Antique Soft',serif;font-size:19px;color:var(--red);margin-bottom:6px;}
+.cb{font-size:13px;line-height:1.7;color:rgba(240,240,255,0.58);}
+
+/* TRANSFORMS */
+.tflist{margin-top:48px;}
+.tfi{display:grid;grid-template-columns:60px 1fr auto;gap:16px;align-items:center;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,0.045);transition:all 0.25s;cursor:default;}
+.tfi:hover{background:rgba(232,28,28,0.04);padding-left:28px;}
+.tfn{font-family:'Zen Antique Soft',serif;font-size:38px;color:rgba(232,28,28,0.16);line-height:1;}
+.tftitle{font-family:'Zen Antique Soft',serif;font-size:22px;letter-spacing:0.03em;color:#fff;}
+.tfdesc{font-size:13px;color:var(--gray);margin-top:3px;line-height:1.6;max-width:520px;}
+.tfbadge{background:rgba(20,136,255,0.1);border:1px solid rgba(20,136,255,0.28);border-radius:20px;padding:4px 12px;font-size:10px;font-weight:600;letter-spacing:0.1em;color:var(--blue);white-space:nowrap;text-transform:uppercase;}
+@media(max-width:600px){.tfi{grid-template-columns:48px 1fr;}.tfbadge{display:none;}}
+
+/* GALLERY AUTO SCROLL */
+#gallery{padding:80px 0;background:#000;overflow:hidden;}
+.gtrack-outer{
+  overflow:hidden;margin-top:44px;
+  -webkit-mask:linear-gradient(to right,transparent,black 7%,black 93%,transparent);
+  mask:linear-gradient(to right,transparent,black 7%,black 93%,transparent);
+}
+.gtrack{display:flex;gap:16px;width:max-content;animation:gscroll 36s linear infinite;}
+.gtrack:hover{animation-play-state:paused;}
+@keyframes gscroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.gc{flex:0 0 260px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,0.065);position:relative;cursor:pointer;}
+@media(max-width:600px){.gc{flex:0 0 200px;}}
+.gc img{width:100%;height:330px;object-fit:cover;display:block;filter:saturate(0.72);transition:filter 0.4s,transform 0.5s;}
+.gc:hover img{filter:saturate(1.18);transform:scale(1.06);}
+.gcov{position:absolute;bottom:0;left:0;right:0;padding:44px 12px 13px;background:linear-gradient(to top,rgba(0,0,0,0.93),transparent);}
+.gct{font-family:'Zen Antique Soft',serif;font-size:16px;color:var(--red);}
+.gcs{font-size:10px;color:rgba(255,255,255,0.42);margin-top:1px;}
+
+/* RIVALRY */
+.rgrid{display:grid;grid-template-columns:1fr 60px 1fr;gap:0;align-items:center;margin-top:48px;}
+@media(max-width:700px){.rgrid{grid-template-columns:1fr;gap:16px;}.rvs{display:none;}}
+.rcard{border-radius:10px;padding:26px 22px;border:1px solid rgba(255,255,255,0.055);background:rgba(255,255,255,0.018);}
+.rcard.rv{border-color:rgba(232,28,28,0.18);}
+.rcard.gk{border-color:rgba(20,136,255,0.18);}
+.rname{font-family:'Zen Antique Soft',serif;font-size:clamp(36px,7vw,52px);line-height:1;}
+.rname.r{color:var(--red);text-shadow:0 0 24px rgba(232,28,28,0.4);}
+.rname.b{color:var(--blue);text-shadow:0 0 24px rgba(20,136,255,0.4);}
+.rsub{font-size:9px;letter-spacing:0.35em;color:var(--gray);text-transform:uppercase;margin-bottom:14px;}
+.rcard ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.rcard ul li{font-size:13px;color:rgba(240,240,255,0.62);display:flex;align-items:center;gap:8px;}
+.rcard ul li::before{content:'→';color:var(--red);font-weight:700;}
+.rvs{text-align:center;font-family:'Zen Antique Soft',serif;font-size:48px;color:rgba(255,255,255,0.055);}
+.rquote{margin-top:40px;padding:26px 30px;border-left:3px solid var(--red);background:rgba(232,28,28,0.035);border-radius:0 8px 8px 0;}
+.rquote p{font-size:17px;font-style:italic;font-weight:500;color:rgba(240,240,255,0.8);line-height:1.65;}
+.rquote cite{display:block;margin-top:10px;font-size:10px;letter-spacing:0.35em;color:var(--red);text-transform:uppercase;font-style:normal;}
+
+/* BATTLES */
+.btable{width:100%;border-collapse:collapse;margin-top:44px;}
+.btable th{font-family:'Orbitron';font-size:9px;letter-spacing:0.4em;color:var(--red);text-transform:uppercase;padding:12px 14px;text-align:left;border-bottom:1px solid rgba(232,28,28,0.22);}
+.btable td{padding:15px 14px;font-size:14px;color:rgba(240,240,255,0.62);border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;}
+.btable tr:hover td{background:rgba(232,28,28,0.035);color:#fff;}
+.btable td:first-child{font-family:'Zen Antique Soft',serif;font-size:17px;color:var(--blue);}
+@media(max-width:600px){.btable th:nth-child(3),.btable td:nth-child(3){display:none;}}
+
+/* QUOTES */
+.qgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px;}
+@media(max-width:600px){.qgrid{grid-template-columns:1fr;}}
+.qc{background:rgba(255,255,255,0.022);border:1px solid rgba(255,255,255,0.055);border-radius:10px;padding:26px 22px;position:relative;overflow:hidden;transition:all 0.3s;}
+.qc::before{content:'"';position:absolute;top:-6px;left:14px;font-family:'Zen Antique Soft',serif;font-size:64px;color:rgba(232,28,28,0.1);line-height:1;}
+.qc:hover{border-color:rgba(232,28,28,0.28);transform:translateY(-3px);}
+.qc p{font-size:15px;font-style:italic;font-weight:500;color:rgba(240,240,255,0.8);line-height:1.65;padding-top:8px;}
+.qc cite{display:block;margin-top:10px;font-size:9px;letter-spacing:0.35em;color:var(--red);text-transform:uppercase;font-style:normal;}
+
+/* CONTACT */
+.ctgrid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;margin-top:48px;}
+@media(max-width:700px){.ctgrid{grid-template-columns:1fr;gap:28px;}}
+.ctlinks{display:flex;flex-direction:column;gap:12px;}
+.ctlink{display:flex;align-items:center;gap:14px;padding:15px 18px;border:1px solid rgba(255,255,255,0.065);border-radius:10px;background:rgba(255,255,255,0.018);text-decoration:none;color:var(--white);transition:all 0.28s;}
+.ctlink:hover{border-color:rgba(232,28,28,0.42);background:rgba(232,28,28,0.07);transform:translateX(6px);box-shadow:0 4px 16px rgba(232,28,28,0.1);}
+.cticon{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.ci-g{background:rgba(234,67,53,0.14);}
+.ci-li{background:rgba(0,119,181,0.14);}
+.ci-lt{background:rgba(39,185,93,0.14);}
+.ci-gh{background:rgba(255,255,255,0.065);}
+.ctlbl{font-size:9px;letter-spacing:0.3em;color:var(--gray);text-transform:uppercase;margin-bottom:2px;}
+.ctval{font-size:14px;font-weight:600;color:#fff;}
+.ctimg{border-radius:8px;overflow:hidden;border:1px solid rgba(232,28,28,0.13);}
+.ctimg img{width:100%;height:420px;object-fit:cover;display:block;filter:saturate(0.78);}
+@media(max-width:700px){.ctimg img{height:280px;}}
+
+/* FOOTER */
+footer{background:#000;border-top:1px solid rgba(232,28,28,0.12);padding:40px 20px;text-align:center;}
+.ftlogos{display:flex;gap:16px;justify-content:center;align-items:center;margin-bottom:16px;}
+.ftlogos img{height:28px;width:auto;object-fit:contain;opacity:0.5;transition:opacity 0.3s;}
+.ftlogos img:hover{opacity:1;}
+.ftl-r{border-radius:50%;width:30px;height:30px;object-fit:cover;}
+.ftl-d{border-radius:3px;height:24px;}
+.fttitle{font-family:'Zen Antique Soft',serif;font-size:36px;letter-spacing:0.06em;color:rgba(232,28,28,0.2);}
+footer p{font-size:10px;letter-spacing:0.22em;color:var(--gray);text-transform:uppercase;margin-top:8px;}
+
+/* ANIMATIONS */
+@keyframes fu{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.rev{opacity:0;transform:translateY(32px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.rev.vis{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}.d4{transition-delay:0.4s}
+
+/* LIGHTBOX */
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.96);z-index:99999;align-items:center;justify-content:center;backdrop-filter:blur(10px);}
+#lb.open{display:flex;}
+#lb img{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:6px;border:1px solid rgba(232,28,28,0.3);}
+#lb-x{position:absolute;top:18px;right:24px;font-family:'Zen Antique Soft',serif;font-size:28px;color:var(--red);cursor:pointer;transition:opacity 0.2s;line-height:1;}
+#lb-x:hover{opacity:0.5;}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav id="nav">
+  <div class="nav-logo-wrap">
+    <img class="logo-round" src="assets/images/goku_logo.jpg" alt="Goku"/>
+    <img class="logo-dbs"   src="assets/images/dbs_logo.jpg"  alt="Dragon Ball Super"/>
+  </div>
+  <div class="nav-links">
+    <a class="nl" href="#video1">
+      <svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>
+      <span>Video</span>
+    </a>
+    <a class="nl" href="#gallery">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+      <span>Gallery</span>
+    </a>
+    <a class="nl" href="#contact">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+      <span>Contact</span>
+    </a>
+    <a class="nl" href="#intro">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span>Info</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-brush"></div>
+  <div class="hero-scan"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Dragon Ball Z · Dragon Ball Super</div>
+    <h1 class="hero-title">
+      <span class="t-r">ベ</span><span class="t-w">ジ</span><span class="t-b">ー</span><span class="t-r">タ</span>
+    </h1>
+    <div class="hero-sub-title">
+      <span class="t-r">VEGETA</span>
+    </div>
+    <p class="hero-sub">Prince of All Saiyans · ベジータ王子</p>
+    <div class="hero-badges">
+      <span class="hbadge r">Prince of All Saiyans</span>
+      <span class="hbadge b">Ultra Ego</span>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="sarr"></div>
+  </div>
+  <!-- DBL-style bottom options -->
+  <div class="hero-options">
+    <a class="hero-opt" href="#intro">
+      <div class="hero-opt-icon">⚔️</div>
+      <div class="hero-opt-label">戦士<br/>Warrior</div>
+      <div class="hero-opt-sub">Info</div>
+    </a>
+    <a class="hero-opt" href="#video1">
+      <div class="hero-opt-icon">🎬</div>
+      <div class="hero-opt-label">動画<br/>Videos</div>
+      <div class="hero-opt-sub">Watch</div>
+    </a>
+    <a class="hero-opt" href="#gallery">
+      <div class="hero-opt-icon">🖼️</div>
+      <div class="hero-opt-label">画像<br/>Gallery</div>
+      <div class="hero-opt-sub">View</div>
+    </a>
+    <a class="hero-opt" href="#contact">
+      <div class="hero-opt-icon">📡</div>
+      <div class="hero-opt-label">連絡<br/>Contact</div>
+      <div class="hero-opt-sub">Connect</div>
+    </a>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section id="intro" class="sec s0">
+  <div class="wrap">
+    <div class="stag r rev">Origin &amp; Identity</div>
+    <h2 class="stitle rev d1">
+      <span class="t-r">王子</span><br/>
+      <span class="t-w">PRINCE</span><br/>
+      <span class="t-b">OF ALL SAIYANS</span>
+    </h2>
+    <div class="igrid">
+      <div class="rev d1">
+        <div class="iimg">
+          <img src="assets/images/Vegeta__4_.jpg" alt="Majin Vegeta"/>
+          <div class="itag"><div class="itag-l">Power Level</div><div class="itag-v">OVER 9000</div></div>
+        </div>
+      </div>
+      <div class="rev d2">
+        <p class="sbody">Vegeta IV — born into royalty, forged in battle. The Prince of the Saiyan race. Cold. Ruthless. Unbreakable. Debuted as Dragon Ball Z's primary villain and evolved into one of anime's greatest antiheroes.</p>
+        <p class="sbody" style="margin-top:14px;">Son of King Vegeta III. Survivor of a destroyed civilization. He carried the weight of an entire extinct royal bloodline — that pride, his greatest strength and most devastating flaw, drives every choice.</p>
+        <div class="srow" style="margin-top:24px;">
+          <div class="sbox"><div class="sv">164</div><div class="sl">Height cm</div></div>
+          <div class="sbox"><div class="sv">9</div><div class="sl">Forms</div></div>
+          <div class="sbox"><div class="sv">732</div><div class="sl">Born Age</div></div>
+        </div>
+        <div class="srow">
+          <div class="sbox"><div class="sv" style="font-size:19px">Bulma</div><div class="sl">Wife</div></div>
+          <div class="sbox"><div class="sv" style="font-size:19px">Trunks</div><div class="sl">Son</div></div>
+          <div class="sbox"><div class="sv" style="font-size:19px">Bulla</div><div class="sl">Daughter</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VIDEO 1 -->
+<section id="video1" class="sec s1">
+  <div class="wrap">
+    <div class="stag r rev">The Legend</div>
+    <h2 class="stitle rev d1"><span class="t-r">VEGETA</span><br/><span class="t-b">HIGHLIGHTS</span></h2>
+    <p class="sbody rev d2" style="margin-top:10px;">The Prince of All Saiyans — defining moments that cemented his legacy.</p>
+    <div class="vwrap rev d3">
+      <video controls preload="metadata" poster="assets/images/_Limitless_Combat_Power__Super_Saiyan_2_Vegeta.jpg" playsinline>
+        <source src="assets/videos/From_Main_Klickpin_CF-_vegeta___-_4T0cZJa7z.mp4" type="video/mp4"/>
+        Your browser does not support the video tag.
+      </video>
+      <div class="vlabel">
+        <div class="vlabel-t">Vegeta — The Prince Rises</div>
+        <div class="vlabel-s">Klickpin · Compilation Reel</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO CARDS -->
+<section class="sec s0">
+  <div class="wrap">
+    <div class="stag b rev">Character Profile</div>
+    <h2 class="stitle rev d1"><span class="t-b">WHO IS</span><br/><span class="t-r">VEGETA?</span></h2>
+    <div class="cgrid">
+      <div class="ccard rev d1"><div class="ci">👑</div><div class="ct">Royal Bloodline</div><div class="cb">Born as Prince of the Saiyan race — elite warrior class. Planet Vegeta destroyed by Frieza, leaving him one of the last pure-blooded Saiyans.</div></div>
+      <div class="ccard rev d2"><div class="ci">⚡</div><div class="ct">Relentless Will</div><div class="cb">Achieved Super Saiyan through pure determination — not emotional trigger, but willpower and grueling gravity-chamber training.</div></div>
+      <div class="ccard rev d3"><div class="ci">🔥</div><div class="ct">The Pride Factor</div><div class="cb">Pride is both weapon and wound. Cost him dearly in battles, yet makes him train harder than anyone after every defeat.</div></div>
+      <div class="ccard rev d1"><div class="ci">💙</div><div class="ct">The Rival's Path</div><div class="cb">His rivalry with Goku evolved from hatred to obsession to mutual respect — an unspoken bond defining both warriors.</div></div>
+      <div class="ccard rev d2"><div class="ci">🛡️</div><div class="ct">Reluctant Hero</div><div class="cb">From cold conqueror to Earth's defender. First selfless act — Final Explosion to save his family from Majin Buu.</div></div>
+      <div class="ccard rev d3"><div class="ci">👨‍👩‍👦</div><div class="ct">Family Man</div><div class="cb">Married genius inventor Bulma. Father to Trunks and Bulla. The Prince of Saiyans completely wrapped around his daughter's finger.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TRANSFORMATIONS -->
+<section class="sec s2">
+  <div class="wrap">
+    <div class="stag r rev">Power Scaling</div>
+    <h2 class="stitle rev d1"><span class="t-w">ALL</span><br/><span class="t-r">変身</span> <span class="t-b">FORMS</span></h2>
+    <div class="tflist">
+      <div class="tfi rev"><div class="tfn">一</div><div><div class="tftitle">🦍 Great Ape — Oozaru</div><div class="tfdesc">10× base power. Created artificial moon via Lunar Burst. Later permanently removed his tail.</div></div><span class="tfbadge">10× Base</span></div>
+      <div class="tfi rev d1"><div class="tfn">二</div><div><div class="tftitle">💛 Super Saiyan</div><div class="tfdesc">Achieved through pure willpower — no emotional trigger. Golden hair, blazing flame aura. One of his proudest achievements.</div></div><span class="tfbadge">50× Base</span></div>
+      <div class="tfi rev d2"><div class="tfn">三</div><div><div class="tftitle">⚡ Super Saiyan 2</div><div class="tfdesc">First shown as Majin Vegeta vs Goku. Blue-white electricity crackles across the golden aura. Iconic anime battle.</div></div><span class="tfbadge">100× Base</span></div>
+      <div class="tfi rev d1"><div class="tfn">四</div><div><div class="tftitle">🔴 Super Saiyan God</div><div class="tfdesc">Divine transformation. Crimson hair, calm elegant flame. Achieved independently through training with Whis.</div></div><span class="tfbadge">Godly Ki</span></div>
+      <div class="tfi rev d2"><div class="tfn">五</div><div><div class="tftitle">💙 Super Saiyan Blue</div><div class="tfdesc">God Ki × Super Saiyan multiplier. Royal blue hair. Vegeta's signature form in Dragon Ball Super.</div></div><span class="tfbadge">SSGSS</span></div>
+      <div class="tfi rev d1"><div class="tfn">六</div><div><div class="tftitle">💠 SSB Evolved — Vegeta Only</div><div class="tfdesc">Personal evolution of SSB in Tournament of Power. Pushed past absolute limits. Goku never achieved this specific form.</div></div><span class="tfbadge">Unique</span></div>
+      <div class="tfi rev d2"><div class="tfn">七</div><div><div class="tftitle">🟣 Ultra Ego — Most Powerful</div><div class="tfdesc">Dark purple hair, yellow eyes. Given by Beerus. Grows STRONGER from damage. God of Destruction path.</div></div><span class="tfbadge">GoD Path</span></div>
+      <div class="tfi rev"><div class="tfn">八</div><div><div class="tftitle">🔱 Super Saiyan 4 (GT)</div><div class="tfdesc">Non-canon GT form. Dark reddish hair, red fur. Regrew tail → Golden Great Ape → SSJ4. Most visually striking Saiyan form.</div></div><span class="tfbadge">GT Only</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY AUTO-SCROLL -->
+<section id="gallery" class="sec s0">
+  <div class="wrap">
+    <div class="stag b rev">Art Gallery</div>
+    <h2 class="stitle rev d1"><span class="t-b">画像</span><br/><span class="t-r">SHOWCASE</span></h2>
+    <p class="sbody rev d2" style="margin-top:8px;">Hover to pause · Click to expand</p>
+  </div>
+  <div class="gtrack-outer">
+    <div class="gtrack">
+      <div class="gc" onclick="openLB('assets/images/MAJIN_VEGETA_Art_by_tor_cart.jpg')"><img src="assets/images/MAJIN_VEGETA_Art_by_tor_cart.jpg" alt=""/><div class="gcov"><div class="gct">Majin Vegeta</div><div class="gcs">SSJ2 · @tor_cart</div></div></div>
+      <div class="gc" onclick="openLB('assets/images/download__6_.jpg')"><img src="assets/images/download__6_.jpg" alt=""/><div class="gcov"><div class="gct">Majin Vegeta</div><div class="gcs">Game Render · Sinister</div></div></div>
+      <div class="gc" onclick="openLB('assets/images/download__5_.jpg')"><img src="assets/images/download__5_.jpg" alt=""/><div class="gcov"><div class="gct">Super Saiyan</div><div class="gcs">Classic · Golden Aura</div></div></div>
+      <div class="gc" onclick="openLB('assets/images/Vegeta__4_.jpg')"><img src="assets/images/Vegeta__4_.jpg" alt=""/><div class="gcov"><div class="gct">Majin Power Up</div><div class="gcs">SSJ2 Maximum Fury</div></div></div>
+      <div class="gc" onclick="openLB('assets/images/_Limitless_Combat_Power__Super_Saiyan_2_Vegeta.jpg')"><img src="assets/images/_Limitless_Combat_Power__Super_Saiyan_2_Vegeta.jpg" alt=""/><div class="gcov"><div class="gct">Limitless Power</div><div class="gcs">SSJ2 · Cliff Edge</div></div></div>
+      <div class="gc" onclick="openLB('assets/images/X.jpg')"><img src="assets/images/X.jpg" alt=""/><div class="gcov"><div class="gct">The Warrior's Eyes</div><div class="gcs">Super Saiyan Close-Up</div></div></div>
+      <div class="gc" onclick="openLB('assets/images/Vegeta__3_.jpg')"><img src="assets/images/Vegeta__3_.jpg" alt=""/><div class="gcov"><div class="gct">Never Give Up</div><div class="gcs">SSB · Blood Moon Rain</div></div></div>
+      <div class="gc" onclick="openLB('assets/images/vegeta_ultra_ego.jpg')"><img src="assets/images/vegeta_ultra_ego.jpg" alt=""/><div class="gcov"><div class="gct">Primal Power</div><div class="gcs">SSJ4 · Purple Aura</div></div></div>
+      <div class="gc" onclick="openLB('assets/images/Vegeta__2_.jpg')"><img src="assets/images/Vegeta__2_.jpg" alt=""/><div class="gcov"><div class="gct">The Majin Mark</div><div class="gcs">SSJ2 · Cold Fury</div></div></div>
+      <!-- duplicate for loop -->
+      <div class="gc" onclick="openLB('assets/images/MAJIN_VEGETA_Art_by_tor_cart.jpg')"><img src="assets/images/MAJIN_VEGETA_Art_by_tor_cart.jpg" alt=""/><div class="gcov"><div class="gct">Majin Vegeta</div><div class="gcs">SSJ2 · @tor_cart</div></div></div>
+      <div class="gc" onclick="openLB('assets/images/download__6_.jpg')"><img src="assets/images/download__6_.jpg" alt=""/><div class="gcov"><div class="gct">Majin Vegeta</div><div class="gcs">Game Render · Sinister</div></div></div>
+      <div class="gc" onclick="openLB('assets/images/download__5_.jpg')"><img src="assets/images/download__5_.jpg" alt=""/><div class="gcov"><div class="gct">Super Saiyan</div><div class="gcs">Classic · Golden Aura</div></div></div>
+      <div class="gc" onclick="openLB('assets/images/Vegeta__4_.jpg')"><img src="assets/images/Vegeta__4_.jpg" alt=""/><div class="gcov"><div class="gct">Majin Power Up</div><div class="gcs">SSJ2 Maximum Fury</div></div></div>
+      <div class="gc" onclick="openLB('assets/images/_Limitless_Combat_Power__Super_Saiyan_2_Vegeta.jpg')"><img src="assets/images/_Limitless_Combat_Power__Super_Saiyan_2_Vegeta.jpg" alt=""/><div class="gcov"><div class="gct">Limitless Power</div><div class="gcs">SSJ2 · Cliff Edge</div></div></div>
+      <div class="gc" onclick="openLB('assets/images/X.jpg')"><img src="assets/images/X.jpg" alt=""/><div class="gcov"><div class="gct">The Warrior's Eyes</div><div class="gcs">Super Saiyan Close-Up</div></div></div>
+      <div class="gc" onclick="openLB('assets/images/Vegeta__3_.jpg')"><img src="assets/images/Vegeta__3_.jpg" alt=""/><div class="gcov"><div class="gct">Never Give Up</div><div class="gcs">SSB · Blood Moon Rain</div></div></div>
+      <div class="gc" onclick="openLB('assets/images/vegeta_ultra_ego.jpg')"><img src="assets/images/vegeta_ultra_ego.jpg" alt=""/><div class="gcov"><div class="gct">Primal Power</div><div class="gcs">SSJ4 · Purple Aura</div></div></div>
+      <div class="gc" onclick="openLB('assets/images/Vegeta__2_.jpg')"><img src="assets/images/Vegeta__2_.jpg" alt=""/><div class="gcov"><div class="gct">The Majin Mark</div><div class="gcs">SSJ2 · Cold Fury</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RIVALRY -->
+<section id="rivalry" class="sec s1">
+  <div class="wrap">
+    <div class="stag r rev">The Eternal Clash</div>
+    <h2 class="stitle rev d1"><span class="t-r">VEGETA</span><br/><span class="t-b">VS GOKU</span></h2>
+    <div class="rgrid rev d2">
+      <div class="rcard rv">
+        <div class="rsub">Prince of All Saiyans</div>
+        <div class="rname r">VEGETA</div>
+        <ul>
+          <li>Born royal elite warrior class</li>
+          <li>Achieves power through sheer will</li>
+          <li>Ultra Ego — grows stronger from damage</li>
+          <li>Fights for pride, then family</li>
+        </ul>
+      </div>
+      <div class="rvs">VS</div>
+      <div class="rcard gk">
+        <div class="rsub">Earth's Greatest Defender</div>
+        <div class="rname b">GOKU</div>
+        <ul>
+          <li>Born low-class Saiyan warrior</li>
+          <li>Emotional triggers unlock power</li>
+          <li>Ultra Instinct — divine reflex</li>
+          <li>Fights for the joy of battle</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rquote rev">
+      <p>"Kakarot... you are the only one who can give me a real fight. Every time I reach a new level of strength, a greater power appears to challenge my authority."</p>
+      <cite>— Vegeta, Dragon Ball Z</cite>
+    </div>
+  </div>
+</section>
+
+<!-- BATTLES -->
+<section id="battles" class="sec s0">
+  <div class="wrap">
+    <div class="stag b rev">Legacy Fights</div>
+    <h2 class="stitle rev d1"><span class="t-b">最大の</span><br/><span class="t-r">BATTLES</span></h2>
+    <table class="btable rev d2">
+      <thead><tr><th>Battle</th><th>Opponent</th><th>Saga</th><th>Significance</th></tr></thead>
+      <tbody>
+        <tr><td>Vegeta vs Goku</td><td>Goku</td><td>Saiyan Saga</td><td>His debut — nearly destroyed Earth's greatest hero with Galick Gun</td></tr>
+        <tr><td>Vegeta vs Frieza</td><td>Frieza</td><td>Namek Saga</td><td>Heartbreaking death — begged Goku to avenge the Saiyan race</td></tr>
+        <tr><td>Vegeta vs Cell</td><td>Perfect Cell</td><td>Cell Saga</td><td>Pride caused catastrophic failure — let Cell absorb Android 18</td></tr>
+        <tr><td>Majin Vegeta vs Goku</td><td>Goku</td><td>Buu Saga</td><td>One of anime's most iconic duels — raw, emotional, legendary</td></tr>
+        <tr><td>Final Explosion</td><td>Majin Buu</td><td>Buu Saga</td><td>First selfless act — sacrificed himself for Trunks and Bulma</td></tr>
+        <tr><td>Vegeta vs Jiren</td><td>Jiren</td><td>Tournament of Power</td><td>Unlocked SSB Evolved to protect Universe 7 and his family</td></tr>
+        <tr><td>Vegeta vs Granolah</td><td>Granolah</td><td>Granolah Arc</td><td>Awakened Ultra Ego — path of the God of Destruction</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- VIDEO 2 -->
+<section id="video2" class="sec s2">
+  <div class="wrap">
+    <div class="stag b rev">The Rivalry In Motion</div>
+    <h2 class="stitle rev d1"><span class="t-b">GOKU</span><br/><span class="t-r">VS VEGETA</span></h2>
+    <p class="sbody rev d2" style="margin-top:10px;">Every time these two meet, the universe shakes.</p>
+    <div class="vwrap rev d3">
+      <video controls preload="metadata" poster="assets/images/Vegeta__4_.jpg" playsinline>
+        <source src="assets/videos/From_Main_Klickpin_CF-_Goku_Vs_Vegeta_-_Rb7ApfzjW.mp4" type="video/mp4"/>
+        Your browser does not support the video tag.
+      </video>
+      <div class="vlabel">
+        <div class="vlabel-t">Goku vs Vegeta — The Eternal Rivalry</div>
+        <div class="vlabel-s">Klickpin · Full Rivalry Compilation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section id="quotes" class="sec s0">
+  <div class="wrap">
+    <div class="stag r rev">In His Own Words</div>
+    <h2 class="stitle rev d1"><span class="t-r">名言</span><br/><span class="t-b">QUOTES</span></h2>
+    <div class="qgrid">
+      <div class="qc rev d1"><p>I am the Prince of all Saiyans! The most powerful warrior in the universe!</p><cite>— Vegeta</cite></div>
+      <div class="qc rev d2"><p>Kakarot, you are the mightiest Saiyan! I've always admired that about you. Don't you dare die before I reach that level.</p><cite>— Vegeta to Goku</cite></div>
+      <div class="qc rev d1"><p>Trunks... Bulma... I do this for you. And yes... even for you, Kakarot.</p><cite>— Vegeta, Final Explosion</cite></div>
+      <div class="qc rev d2"><p>Every time I reach a new level of strength, a greater power appears to challenge my authority. It's like a never-ending treadmill.</p><cite>— Vegeta</cite></div>
+      <div class="qc rev d1"><p>How could you have gotten so strong, Kakarot? You're nothing but a low-class soldier. You shouldn't even be able to touch me.</p><cite>— Vegeta, Saiyan Saga</cite></div>
+      <div class="qc rev d2"><p>I'd rather die than fuse with Kakarot. ...Alright. Let's do this.</p><cite>— Vegeta</cite></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec s1">
+  <div class="wrap">
+    <div class="stag r rev">Get In Touch</div>
+    <h2 class="stitle rev d1"><span class="t-r">連絡</span><br/><span class="t-b">CONTACT</span></h2>
+    <p class="sbody rev d2" style="margin-top:10px;">Connect across platforms — Dragon Ball, design, development, or anything in between.</p>
+    <div class="ctgrid">
+      <div class="ctlinks rev d2">
+        <a class="ctlink" href="mailto:musharibramzan950@gmail.com">
+          <div class="cticon ci-g">📧</div>
+          <div><div class="ctlbl">Email</div><div class="ctval">musharibramzan950@gmail.com</div></div>
+        </a>
+        <a class="ctlink" href="https://www.linkedin.com/in/musharib-ramzan-6609a739b" target="_blank" rel="noopener">
+          <div class="cticon ci-li">💼</div>
+          <div><div class="ctlbl">LinkedIn</div><div class="ctval">Musharib Ramzan</div></div>
+        </a>
+        <a class="ctlink" href="https://linktr.ee/Musharib_" target="_blank" rel="noopener">
+          <div class="cticon ci-lt">🌿</div>
+          <div><div class="ctlbl">Linktree</div><div class="ctval">linktr.ee/Musharib_</div></div>
+        </a>
+        <a class="ctlink" href="https://github.com/musharibramzan950-bit" target="_blank" rel="noopener">
+          <div class="cticon ci-gh">💻</div>
+          <div><div class="ctlbl">GitHub</div><div class="ctval">musharibramzan950-bit</div></div>
+        </a>
+      </div>
+      <div class="rev d3">
+        <div class="ctimg">
+          <img src="assets/images/Vegeta__3_.jpg" alt="Vegeta Never Give Up"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftlogos">
+    <img class="ftl-r" src="assets/images/goku_logo.jpg" alt="Goku"/>
+    <img class="ftl-d" src="assets/images/dbs_logo.jpg"  alt="Dragon Ball Super"/>
+  </div>
+  <div class="fttitle">ベジータ · VEGETA</div>
+  <p>Prince of All Saiyans · Dragon Ball Z / Super · Akira Toriyama</p>
+  <p style="margin-top:7px;font-size:10px;color:rgba(85,85,102,0.35);">Built by Musharib Ramzan</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lb" onclick="closeLB()">
+  <div id="lb-x" onclick="closeLB()">✕</div>
+  <img id="lb-img" src="" alt="" onclick="event.stopPropagation()"/>
+</div>
+
+<script>
+  // Scroll reveal
+  const revEls = document.querySelectorAll('.rev');
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); });
+  },{threshold:0.08,rootMargin:'0px 0px -20px 0px'});
+  revEls.forEach(r => ro.observe(r));
+
+  // Lightbox
+  function openLB(src){
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLB(){
+    document.getElementById('lb').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeLB(); });
+</script>
+</body>
+</html>
